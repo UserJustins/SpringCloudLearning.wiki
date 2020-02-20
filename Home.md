@@ -26,6 +26,7 @@ spring.datasource.type=com.alibaba.druid.pool.DruidDataSource
     将entity和公共模块抽取到microservice-api工程中,microservicecloud-service-8001中引入api的jar。
 
 ### 2.创建microservicecloud-web-8080用于调用远程服务microservicecloud-service-8001
+
     此时application.properties中什么也不用配置，只需要将RestTemplate组件添加到Spring容器中实现远程Handler方法调用
 ```Java
 package com.duheng.config;
@@ -49,7 +50,7 @@ public class RestTemplateConfig {
     }
 }
 ```
-    编写Controller实现远程调用
+### 3.编写Controller实现远程调用
 ```Java
 package com.duheng.controller;
 

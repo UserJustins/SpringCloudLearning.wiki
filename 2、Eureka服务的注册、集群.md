@@ -91,9 +91,33 @@ public class MicroservicecloudService8001Application {
 }
 
 ```
+## 3、Eureka的集群
+### 1、创建工程
+```pom
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+        </dependency>
+```
+### 2、yml的简单配置还有就是启动类的@EnableEurekaServer不要忘了
+127.0.0.1在host文件配置过
+**127.0.0.1  eureka8761.com**
+**127.0.0.1  eureka8762.com**
+**127.0.0.1  eureka8763.com**
+每个Eureka实例中要包含其他两个实例的地址
+```yml
+server:
+  port: 8763 #服务的端口
+eureka:
+  instance:
+    hostname: eureka8763.com #Eureka的实例名称
+  client:
+    registerWithEureka: false #是否将自身的这个项目注册到Eureka中
+    fetchRegistry: false #不从其他的注册中心取回服务地址
+    serviceUrl:
+      defaultZone: http://eureka8762.com:8762/eureka/,http://eureka8761.com:8761/eureka/
 
-
-
+```
 
 
 

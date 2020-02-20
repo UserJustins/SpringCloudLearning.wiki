@@ -44,8 +44,53 @@ http://localhost:8761/
 
 ## 二、服务注册进Eureka
 ### 1.EurekaClient的相关配置
+```pom
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+```
+```yml
+server:
+  port: 8001
+
+#项目的实例名称
+spring:
+  application:
+    name: Service-8001
+#数据库的相关配置
+  datasource:
+    password: root
+    username: root
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/microservice-dept?serverTimezone=UTC
+    type: com.alibaba.druid.pool.DruidDataSource
+#mapper.xml的路径
+mapper-locations: classpath:mapper/*.xml
 
 
+
+#EurekaClient
+eureka:
+  client:
+    serviceUrl:
+     defaultZone: http://localhost:8761/eureka
+
+```
+**@EnableEurekaClient**
+```java
+@SpringBootApplication
+@MapperScan("com.duheng.mapper")//扫描Mapper接口
+@EnableEurekaClient
+public class MicroservicecloudService8001Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(MicroservicecloudService8001Application.class, args);
+    }
+
+}
+
+```
 
 
 

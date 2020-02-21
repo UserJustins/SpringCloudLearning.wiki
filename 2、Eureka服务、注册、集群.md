@@ -118,7 +118,38 @@ eureka:
       defaultZone: http://eureka8762.com:8762/eureka/,http://eureka8761.com:8761/eureka/
 
 ```
+## 三、Eureka中服务的信息完善,即Eureka客户端的相关配置
+```yml
 
+server:
+  port: 8001
+
+spring:
+  cloud:
+    client:
+      ipAddress: localhost
+  application:
+    name: App_Dept
+  datasource:
+    password: root
+    username: root
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/microservice-dept?serverTimezone=UTC
+    type: com.alibaba.druid.pool.DruidDataSource
+#Mapper的xml文件的路径
+mapper-locations: classpath:mapper/*.xml
+#EurekaClient的相关配置
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka #注册中心Eureka实例地址
+  instance:
+    #服务的实例ID是否显示IP地址
+    prefer-ip-address: true
+    #服务在Eureka中显示的格式IP + port
+    instanceId: ${spring.cloud.client.ipAddress}:${server.port}
+
+```
 
 
 
